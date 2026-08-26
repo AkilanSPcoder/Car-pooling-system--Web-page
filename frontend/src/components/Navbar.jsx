@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Car, Search, PlusCircle, UserCheck, Shield, MessageSquare, LogOut, LogIn, UserPlus } from 'lucide-react';
+import { Car, Search, PlusCircle, UserCheck, Shield, MessageSquare, LogOut, LogIn, UserPlus, Wallet, Navigation } from 'lucide-react';
 
 export const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -61,7 +61,13 @@ export const Navbar = () => {
                 <PlusCircle size={20} color="var(--accent-blue)" /> Offer Ride
               </RouterLink>
               <RouterLink to="/driver-requests" style={{ color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '1.05rem' }}>
-                <UserCheck size={20} color="var(--accent-purple)" /> Passenger Requests
+                <UserCheck size={20} color="var(--accent-purple)" /> Passengers
+              </RouterLink>
+              <RouterLink to="/live-tracking" style={{ color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '1.05rem' }}>
+                <Navigation size={20} color="var(--accent-emerald)" /> Live Track
+              </RouterLink>
+              <RouterLink to="/wallet" style={{ color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '1.05rem' }}>
+                <Wallet size={20} color="var(--accent-amber)" /> Wallet
               </RouterLink>
             </>
           )}
@@ -73,6 +79,9 @@ export const Navbar = () => {
               </RouterLink>
               <RouterLink to="/my-bookings" style={{ color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '1.05rem' }}>
                 <Car size={20} color="var(--accent-purple)" /> My Bookings
+              </RouterLink>
+              <RouterLink to="/wallet" style={{ color: 'var(--text-main)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 600, fontSize: '1.05rem' }}>
+                <Wallet size={20} color="var(--accent-amber)" /> Wallet
               </RouterLink>
             </>
           )}
