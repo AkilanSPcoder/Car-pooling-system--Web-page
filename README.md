@@ -1,69 +1,121 @@
+# 🚗 SmartPool - Modern Full-Stack Carpooling Platform
 
+SmartPool is a full-stack web application designed to connect drivers with passengers heading in the same direction. Featuring interactive map routing with **Leaflet.js**, role-based dashboards, real-time seat tracking, and a glassmorphic user interface, SmartPool makes commute sharing efficient and eco-friendly.
 
-# SmartPool PHP Web Project
+---
 
-## Overview
-A simple carpooling web project with:
-- user registration and login
-- driver ride postings
-- passenger ride search
-- feedback submission
-- database-backed storage
+## 🛠️ Tech Stack
 
-## Setup
-1. Import the database schema into MySQL/MariaDB:
-   - Use database1.sql or database.sql
-   - Example:
-     ```sql
-     SOURCE /path/to/project-VPS/database1.sql;
-     ```
+### **Frontend**
+* **Framework**: React 18+ (powered by Vite)
+* **Routing**: React Router v6
+* **Map & Geocoding**: Leaflet.js, React-Leaflet, and OpenStreetMap (Nominatim API)
+* **Styling**: Vanilla CSS with modern Glassmorphic design system, CSS Variables, and Lucide React Icons
 
-2. Ensure database credentials match db.php:
-   - host: `localhost`
-   - username: `root`
-   - password: `root2007`
-   - database: `pooling`
+### **Backend**
+* **Runtime & Framework**: Node.js & Express.js REST API
+* **Authentication**: JSON Web Tokens (JWT) & `bcryptjs` password hashing
+* **Database**: SQLite3 (`carpooling.db`) with Promise-based query abstractions
 
-3. Run the project from a PHP-enabled server.
-   - If using built-in PHP server:
-     ```powershell
-     cd "c:\Users\akila\OneDrive\Desktop\projects\web project - vps\project-VPS"
-     php -S localhost:8000
-     ```
-   - Open `http://localhost:8000/index.html` in your browser.
+---
 
-## Notes
-- login.php redirects drivers to offer_ride.php, passengers to search_ride.php, and admins to `admin_dashboard.php`.
-- register.php supports driver/passenger/admin roles.
-- offer_ride.php stores rides with driver ownership and shows posted rides.
-- search_ride.php allows passengers to request rides.
-- my_bookings.php shows passenger ride requests and enables booking cancellation.
-- my_rides.php shows driver ride postings and links to manage requests.
-- `driver_requests.php` allows drivers to approve or cancel booking requests.
-- `admin_dashboard.php` shows all bookings and contact messages.
-- logout.php ends the session and returns to the login page.
-- Feedback is saved in the `feedback` table.
-- Contact messages are saved in the `contact_messages` table.
+## 📁 Project Directory Structure
 
-## Files to use
-- index.html
-- register.php
-- login.php
-- offer_ride.php
-- search_ride.php
-- my_bookings.php
-- my_rides.php
-- `driver_requests.php`
-- `admin_dashboard.php`
-- feedback.html
-- contact.html
-- send_feedback.php
-- `contact_submit.php`
-- book_ride.php
-- booking_action.php
-- db.php
-- database1.sql
+```text
+Car-pooling-system--Web-page/
+├── backend/                  # Node.js & Express REST API Backend
+│   ├── db.js                 # SQLite Database setup and table schemas
+│   ├── server.js             # Express API entry point
+│   ├── middleware/           # JWT & Role-Based Authorization
+│   │   └── auth.js
+│   └── routes/               # API route modules
+│       ├── admin.js          # Admin dashboard analytics & logs
+│       ├── auth.js           # User registration, login, profile (/me)
+│       ├── bookings.js       # Seat requests, approvals, cancellations
+│       ├── public.js         # Contact & feedback submissions
+│       └── rides.js          # Ride posting & route search
+│
+├── frontend/                 # Vite + React Single Page Application (SPA)
+│   ├── index.html            # HTML entry point with Leaflet & Google Fonts
+│   ├── vite.config.js        # Vite build & API proxy setup
+│   └── src/
+│       ├── App.jsx           # Routes & ProtectedRoute components
+│       ├── index.css         # Glassmorphic Dark UI design system
+│       ├── components/       # Navbar & MapView Leaflet component
+│       ├── context/          # AuthContext (JWT & session state)
+│       └── pages/            # Role-based pages (Home, Login, Register,
+│                             # OfferRide, SearchRide, MyBookings, 
+│                             # DriverRequests, AdminDashboard, Contact, Feedback)
+│
+└── project-VPS/              # Legacy PHP / MySQL project files
+```
 
-## Troubleshooting
-- If maps do not render, ensure network access to OpenStreetMap and Nominatim.
-- If feedback fails, make sure the database and `feedback` table are created.
+---
+
+## ⚡ Quick Start & Setup
+
+### Prerequisites
+* [Node.js](https://nodejs.org/) (v18 or higher)
+* `npm` package manager
+
+### 1. Start the Backend API Server
+```powershell
+cd backend
+npm install
+npm start
+```
+> 🚀 **Backend runs at**: `http://localhost:5000`
+
+### 2. Start the Frontend React Development Server
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+> 🌐 **Frontend runs at**: `http://localhost:3000`
+
+---
+
+## 🗝️ Core Features & User Roles
+
+### 🔑 **Authentication & Role Switcher**
+* Support for three user roles during registration and sign-in: **Driver**, **Passenger**, and **Admin**.
+* JWT token persistence in `localStorage` with automatic session validation.
+
+### 🚘 **Driver Portal**
+* **Offer a Ride**: Publish trip details (start origin, destination, intermediate pickup stops, date, available seats) with an interactive Leaflet route map preview.
+* **Passenger Requests**: Review incoming seat requests from passengers; approve (`confirmed`) or decline (`cancelled`).
+
+### 🎒 **Passenger Portal**
+* **Search Rides**: Search available rides by origin, destination, or travel date with map route line visualization.
+* **Book Seats**: Request seat reservations on active rides.
+* **My Bookings**: View booking history and track live status (`requested`, `confirmed`, `cancelled`).
+
+### 🛡️ **Admin Dashboard**
+* Overview stats: Total users, posted rides, booking requests, and feedback count.
+* Comprehensive table of all system-wide bookings, incoming contact messages, and user feedback logs.
+
+---
+
+## 📡 REST API Endpoint Reference
+
+| Method | Endpoint | Access | Description |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Public | Register new user account |
+| `POST` | `/api/auth/login` | Public | Authenticate user & receive JWT |
+| `GET` | `/api/auth/me` | Authenticated | Fetch current user session |
+| `GET` | `/api/rides/search` | Public | Search available rides |
+| `POST` | `/api/rides` | Driver | Post a new ride |
+| `GET` | `/api/rides/driver` | Driver | Fetch driver's posted rides |
+| `POST` | `/api/bookings` | Passenger | Submit seat booking request |
+| `GET` | `/api/bookings/my-bookings` | Passenger | Fetch passenger's bookings |
+| `GET` | `/api/bookings/driver-requests` | Driver | Fetch passenger requests for driver's rides |
+| `PUT` | `/api/bookings/:id/status` | Auth | Update booking status (`confirmed` / `cancelled`) |
+| `GET` | `/api/admin/dashboard` | Admin | Fetch system analytics & overview |
+| `POST` | `/api/public/contact` | Public | Send inquiry message |
+| `POST` | `/api/public/feedback` | Public | Submit platform feedback |
+
+---
+
+## 📄 License
+This project is developed for carpooling demonstration purposes.
