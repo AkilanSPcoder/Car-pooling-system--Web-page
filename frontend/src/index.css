@@ -336,3 +336,34 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 1rem;
   font-weight: 500;
 }
+
+/* Badge - completed trip */
+.badge-completed {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+/* Textarea should follow same form-control styles */
+textarea.form-control {
+  resize: vertical;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(220, 38, 38, 0.35); }
+  50% { box-shadow: 0 8px 32px rgba(220, 38, 38, 0.6); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

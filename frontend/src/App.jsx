@@ -12,6 +12,8 @@ import { DriverRequests } from './pages/DriverRequests';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { Contact } from './pages/Contact';
 import { Feedback } from './pages/Feedback';
+import { LiveTracking } from './pages/LiveTracking';
+import { Wallet } from './pages/Wallet';
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const { user, loading } = React.useContext(AuthContext);
@@ -56,12 +58,24 @@ export function App() {
                   <DriverRequests />
                 </ProtectedRoute>
               } />
+              <Route path="/live-tracking" element={
+                <ProtectedRoute allowedRoles={['driver', 'passenger']}>
+                  <LiveTracking />
+                </ProtectedRoute>
+              } />
 
               {/* Passenger Routes */}
               <Route path="/search-ride" element={<SearchRide />} />
               <Route path="/my-bookings" element={
                 <ProtectedRoute allowedRoles={['passenger']}>
                   <MyBookings />
+                </ProtectedRoute>
+              } />
+
+              {/* Shared Authenticated Routes */}
+              <Route path="/wallet" element={
+                <ProtectedRoute allowedRoles={['driver', 'passenger']}>
+                  <Wallet />
                 </ProtectedRoute>
               } />
 

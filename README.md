@@ -4,6 +4,18 @@ SmartPool is a full-stack web application designed to connect drivers with passe
 
 ---
 
+## 🔑 Pre-Configured Demo Credentials
+
+You can test all user roles using the pre-seeded demo accounts below (or create new accounts on the Register page):
+
+| Role | Email | Password | Features Unlocked |
+| :--- | :--- | :--- | :--- |
+| **Driver** | `driver@smartpool.com` | `password123` | Post new rides with Leaflet map, review passenger requests |
+| **Passenger** | `passenger@smartpool.com` | `password123` | Search trips, request seat bookings, track booking history |
+| **Admin** | `admin@smartpool.com` | `password123` | System analytics dashboard, overall bookings, contact logs |
+
+---
+
 ## 🛠️ Tech Stack
 
 ### **Frontend**
@@ -46,8 +58,6 @@ Car-pooling-system--Web-page/
 │       └── pages/            # Role-based pages (Home, Login, Register,
 │                             # OfferRide, SearchRide, MyBookings, 
 │                             # DriverRequests, AdminDashboard, Contact, Feedback)
-│
-└── project-VPS/              # Legacy PHP / MySQL project files
 ```
 
 ---

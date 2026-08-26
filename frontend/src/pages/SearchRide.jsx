@@ -177,6 +177,27 @@ export const SearchRide = () => {
                       </p>
                     )}
 
+                    {/* Fare & Distance Chips */}
+                    {(ride.distance_km > 0 || ride.fare_per_seat > 0) && (
+                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                        {ride.distance_km > 0 && (
+                          <span style={{ fontSize: '0.78rem', background: '#eff6ff', color: '#1d4ed8', padding: '0.2rem 0.6rem', borderRadius: '6px', fontWeight: 600 }}>
+                            📍 {ride.distance_km} km
+                          </span>
+                        )}
+                        {ride.duration_mins > 0 && (
+                          <span style={{ fontSize: '0.78rem', background: '#f3e8ff', color: '#7c3aed', padding: '0.2rem 0.6rem', borderRadius: '6px', fontWeight: 600 }}>
+                            ⏱ {ride.duration_mins} min
+                          </span>
+                        )}
+                        {ride.fare_per_seat > 0 && (
+                          <span style={{ fontSize: '0.78rem', background: '#ecfdf5', color: '#059669', padding: '0.2rem 0.6rem', borderRadius: '6px', fontWeight: 600 }}>
+                            💰 ₹{ride.fare_per_seat}/seat
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.75rem' }}>
                       <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                         <Calendar size={14} /> {ride.rdate}
