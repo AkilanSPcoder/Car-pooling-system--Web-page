@@ -49,10 +49,11 @@ export const Login = () => {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr 1fr',
           gap: '0.5rem',
-          background: 'rgba(10, 13, 20, 0.6)',
+          background: '#f1f5f9',
           padding: '0.35rem',
           borderRadius: 'var(--radius-md)',
-          marginBottom: '1.5rem'
+          marginBottom: '1.5rem',
+          border: '1px solid var(--glass-border)'
         }}>
           <button
             type="button"
@@ -61,8 +62,8 @@ export const Login = () => {
               padding: '0.6rem',
               borderRadius: 'var(--radius-sm)',
               border: 'none',
-              background: role === 'driver' ? 'var(--accent-cyan)' : 'transparent',
-              color: role === 'driver' ? '#000' : 'var(--text-muted)',
+              background: role === 'driver' ? '#e0f2fe' : 'transparent',
+              color: role === 'driver' ? '#0369a1' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -83,8 +84,8 @@ export const Login = () => {
               padding: '0.6rem',
               borderRadius: 'var(--radius-sm)',
               border: 'none',
-              background: role === 'passenger' ? 'var(--accent-purple)' : 'transparent',
-              color: role === 'passenger' ? '#fff' : 'var(--text-muted)',
+              background: role === 'passenger' ? '#f3e8ff' : 'transparent',
+              color: role === 'passenger' ? '#6b21a8' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -105,8 +106,8 @@ export const Login = () => {
               padding: '0.6rem',
               borderRadius: 'var(--radius-sm)',
               border: 'none',
-              background: role === 'admin' ? 'var(--accent-amber)' : 'transparent',
-              color: role === 'admin' ? '#000' : 'var(--text-muted)',
+              background: role === 'admin' ? '#fef3c7' : 'transparent',
+              color: role === 'admin' ? '#92400e' : 'var(--text-muted)',
               fontWeight: 600,
               fontSize: '0.85rem',
               cursor: 'pointer',
@@ -157,7 +158,7 @@ export const Login = () => {
         </form>
 
         <p style={{ textAlign: 'center', marginTop: '1.5rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-          Don't have an account yet? <Link to="/register" style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>Create an account</Link>
+          Don't have an account yet? <Link to="/register" style={{ color: 'var(--accent-blue)', fontWeight: 600 }}>Create an account</Link>
         </p>
       </div>
     </div>
