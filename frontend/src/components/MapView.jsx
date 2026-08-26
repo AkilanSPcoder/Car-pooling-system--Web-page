@@ -12,7 +12,7 @@ const createCustomIcon = (color, label) => {
       height: 28px;
       border-radius: 50%;
       border: 3px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -25,8 +25,8 @@ const createCustomIcon = (color, label) => {
   });
 };
 
-const startIcon = createCustomIcon('#00f2fe', 'A');
-const stopIcon = createCustomIcon('#7f00ff', 'B');
+const startIcon = createCustomIcon('#2563eb', 'A');
+const stopIcon = createCustomIcon('#7c3aed', 'B');
 
 // Click listener inside Leaflet Map
 function LocationMarker({ onSelectLocation }) {
@@ -41,11 +41,10 @@ function LocationMarker({ onSelectLocation }) {
 }
 
 export const MapView = ({ startLoc, stopLoc, height = '320px', onMapClick }) => {
-  const [startCoords, setStartCoords] = useState([13.0827, 80.2707]); // Default Chennai / general lat-lng
+  const [startCoords, setStartCoords] = useState([13.0827, 80.2707]);
   const [stopCoords, setStopCoords] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // Geocode address text into coordinates via OpenStreetMap Nominatim
   const geocodeAddress = async (address) => {
     try {
       const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`);
@@ -85,11 +84,14 @@ export const MapView = ({ startLoc, stopLoc, height = '320px', onMapClick }) => 
           top: 10,
           right: 10,
           zIndex: 1000,
-          background: 'rgba(0,0,0,0.7)',
-          color: 'var(--accent-cyan)',
+          background: 'rgba(255, 255, 255, 0.9)',
+          border: '1px solid var(--glass-border)',
+          color: 'var(--accent-blue)',
           padding: '0.4rem 0.8rem',
           borderRadius: '8px',
-          fontSize: '0.8rem'
+          fontSize: '0.8rem',
+          fontWeight: 600,
+          boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
         }}>
           Updating map route...
         </div>
@@ -124,7 +126,7 @@ export const MapView = ({ startLoc, stopLoc, height = '320px', onMapClick }) => 
         {startCoords && stopCoords && (
           <Polyline
             positions={[startCoords, stopCoords]}
-            pathOptions={{ color: '#00f2fe', weight: 4, opacity: 0.8, dashArray: '8, 8' }}
+            pathOptions={{ color: '#2563eb', weight: 4, opacity: 0.8, dashArray: '8, 8' }}
           />
         )}
 
